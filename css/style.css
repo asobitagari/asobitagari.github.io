@@ -1069,6 +1069,44 @@ a.article-title:hover {
   background: #1f6fd8;
   text-decoration: none;
 }
+.article-entry .link-card {
+  display: block;
+  max-width: 520px;
+  margin: 1.6em auto;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  overflow: hidden;
+  color: #555;
+  text-decoration: none;
+}
+.article-entry .link-card:hover {
+  background: #f7f9fa;
+  text-decoration: none;
+}
+.article-entry .link-card .link-card-image {
+  display: block;
+}
+.article-entry .link-card .link-card-image img {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+.article-entry .link-card .link-card-body {
+  display: block;
+  padding: 10px 14px;
+  border-top: 1px solid #ddd;
+}
+.article-entry .link-card .link-card-title {
+  display: block;
+  font-weight: bold;
+  line-height: 1.5;
+}
+.article-entry .link-card .link-card-host {
+  display: block;
+  margin-top: 2px;
+  color: #999;
+  font-size: 0.85em;
+}
 .top-ad {
   max-width: 100%;
   overflow: hidden;
