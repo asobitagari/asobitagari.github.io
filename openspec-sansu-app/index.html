@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+
+  
+<!-- Google Tag Manager（ローカルで確認しているときはアクセス解析に数えないよう読み込まない） -->
+  <script>if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5FTNMLH');</script>
+<!-- End Google Tag Manager -->
+
+  
+  <title>仕様を書いてから AI に作ってもらう「OpenSpec」を、さんすうアプリで使ってみた | 遊びたがりブログ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description" content="小学 1 年生向けの計算練習アプリ 「さんすう れんしゅう」 は、OpenSpec というツールを使って作りました。OpenSpec は、AI にコードを書いてもらう前に「何を作るか」を仕様として書き、その仕様をリポジトリに残しておくためのツールです。 この記事では、さんすうアプリを作った経緯をふり返りながら、OpenSpec の使い方を紹介します。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="仕様を書いてから AI に作ってもらう「OpenSpec」を、さんすうアプリで使ってみた">
+<meta property="og:url" content="https://asobitagari.xyz/openspec-sansu-app/index.html">
+<meta property="og:site_name" content="遊びたがりブログ">
+<meta property="og:description" content="小学 1 年生向けの計算練習アプリ 「さんすう れんしゅう」 は、OpenSpec というツールを使って作りました。OpenSpec は、AI にコードを書いてもらう前に「何を作るか」を仕様として書き、その仕様をリポジトリに残しておくためのツールです。 この記事では、さんすうアプリを作った経緯をふり返りながら、OpenSpec の使い方を紹介します。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://asobitagari.xyz/openspec-sansu-app/cover.png">
+<meta property="article:published_time" content="2026-12-20T03:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-20T03:00:00.000Z">
+<meta property="article:author" content="ざきさん">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="Claude Code">
+<meta property="article:tag" content="OpenSpec">
+<meta property="article:tag" content="アプリ">
+<meta property="article:tag" content="自作">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://asobitagari.xyz/openspec-sansu-app/cover.png">
+<meta property="fb:admins" content="101081195106183">
+  
+    <link rel="alternate" href="/atom.xml" title="遊びたがりブログ" type="application/atom+xml">
+  
+  
+    <link rel="icon" href="/favicon/favicon.png">
+  
+  
+    <link href="//fonts.googleapis.com/css?family=Source+Code+Pro" rel="stylesheet" type="text/css">
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/favicon/site.webmanifest">
+  <meta name="msapplication-TileColor" content="#da532c">
+  <meta name="theme-color" content="#ffffff">
+  <script data-ad-client="ca-pub-8802150373238078" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+
+  <script type="text/javascript" language="javascript">
+    var vc_pid = "886947680";
+  </script><script type="text/javascript" src="//aml.valuecommerce.com/vcdal.js" async></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body>
+  
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5FTNMLH"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">遊びたがりブログ</a>
+      </h1>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+          <a class="main-nav-link" href="https://asobitagari.xyz/sansu-app/">さんすうアプリ</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+          <a id="nav-rss-link" class="nav-icon" href="/atom.xml" title="RSSフィード"></a>
+        
+        <a id="nav-search-btn" class="nav-icon" title="検索"></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="https://asobitagari.xyz"></form>
+      </div>
+    </div>
+  </div>
+</header>
+      <div class="outer">
+        <section id="main"><article id="post-openspec-sansu-app" class="article article-type-post" itemscope itemprop="blogPost">
+  <!-- 広告が埋まらなかったときは自前バナーに切り替える（js/house-ad.js） -->
+  <div class="top-ad" data-house-ad>
+    <div class="top-ad-slot">
+      <!-- admax -->
+      <script src="https://adm.shinobi.jp/s/12131bb3b88e69a6c92fea974e06ff74"></script>
+      <!-- admax -->
+    </div>
+    
+<a class="house-item house-banner" href="https://asobitagari.xyz/sansu-app/" hidden>
+  <img class="house-banner-icon" src="https://asobitagari.xyz/sansu-app/icons/icon.svg" alt="" width="56" height="56">
+  <span class="house-banner-text">
+    <span class="house-banner-title">さんすう れんしゅう</span>
+    <span class="house-banner-sub">小学1年生の たしざん・ひきざん。無料・登録なしで すぐ使えます</span>
+  </span>
+  <span class="house-banner-btn">あそんでみる</span>
+</a>
+<a class="house-item house-rakuten" href="https://hb.afl.rakuten.co.jp/hsc/599b4e65.36d7796f.599b4e66.c94e0d08/?link_type=pict&ut=eyJwYWdlIjoic2hvcCIsInR5cGUiOiJwaWN0IiwiY29sIjoxLCJjYXQiOiIxMTMiLCJiYW4iOjEyNTE4MjAsImFtcCI6ZmFsc2V9" target="_blank" rel="nofollow sponsored noopener" hidden>
+  <img data-src="https://hbb.afl.rakuten.co.jp/hsb/599b4e65.36d7796f.599b4e66.c94e0d08/?me_id=1&me_adv_id=1251820&t=pict" width="468" height="60" alt="楽天スーパーDEAL">
+</a>
+
+  </div>
+  <div class="article-meta">
+    <a href="/openspec-sansu-app/" class="article-date">
+  <time datetime="2026-12-20T03:00:00.000Z" itemprop="datePublished">2026-12-20</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+<div class="article-gallery">
+  <div class="article-gallery-photos">
+    
+      <a class="article-gallery-img fancybox" href="/openspec-sansu-app/cover.png" rel="gallery_cuidjXJ3b_j76s3YC38Em1Va_">
+        <img src="/openspec-sansu-app/cover.png" itemprop="image">
+      </a>
+    
+  </div>
+</div>
+
+    
+      <header class="article-header">
+        
+  
+    <h1 class="article-title" itemprop="name">
+      仕様を書いてから AI に作ってもらう「OpenSpec」を、さんすうアプリで使ってみた
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>小学 1 年生向けの計算練習アプリ <strong>「さんすう れんしゅう」</strong> は、<strong>OpenSpec</strong> というツールを使って作りました。<br>OpenSpec は、AI にコードを書いてもらう前に「何を作るか」を仕様として書き、その仕様をリポジトリに残しておくためのツールです。</p>
+<p>この記事では、さんすうアプリを作った経緯をふり返りながら、OpenSpec の使い方を紹介します。</p>
+<span id="more"></span>
+
+<h2 id="さんすうアプリを作った経緯"><a href="#さんすうアプリを作った経緯" class="headerlink" title="さんすうアプリを作った経緯"></a>さんすうアプリを作った経緯</h2><h3 id="計算カードは、ひとりでできない宿題"><a href="#計算カードは、ひとりでできない宿題" class="headerlink" title="計算カードは、ひとりでできない宿題"></a>計算カードは、ひとりでできない宿題</h3><p>小学 1 年生の算数の宿題に、たしざん・ひきざんの <strong>計算カード</strong> があります。<br>カードをめくって、答えを言って、合っているか確かめる。これは子どもひとりではできず、誰かが横について付き合う必要があります。</p>
+<p>ほかの宿題は、子どもが先にやっておけば、答え合わせは親があとでできます。<br>ところが計算カードは、子どもが答えるその場に誰かがいないと進みません。親も上の子たちも忙しいときは、そこで宿題が止まってしまいます。</p>
+<p>もう 1 つ、紙のカードは毎回きちんとシャッフルするのが面倒で、つい同じ順番のまま解いてしまいがちです。</p>
+<h3 id="アプリに計算カードの役をまかせる"><a href="#アプリに計算カードの役をまかせる" class="headerlink" title="アプリに計算カードの役をまかせる"></a>アプリに計算カードの役をまかせる</h3><p>そこで、ブラウザで動く練習アプリを作って、計算カードの役目をまかせることにしました。</p>
+<ul>
+<li>子どもが <strong>ひとりで始めて、ひとりで答え合わせして、ひとりで終われる</strong></li>
+<li>問題は毎回アプリがシャッフルする</li>
+<li>答えは入力させず、答えを見て「あってた」「まちがってた」を <strong>自分で押す</strong>（1 年生は数字の入力でつまずくため）</li>
+</ul>
+<div class="app-link"><a href="https://asobitagari.xyz/sansu-app/" target="_blank" rel="noopener">さんすう れんしゅう をひらく</a></div>
+
+<p>アプリの紹介は「<a href="/sansu-renshu-app/">小学1年生の算数の宿題用に「さんすう れんしゅう」アプリを作りました</a>」に、作るときに考えたことは Qiita の記事にまとめています。</p>
+<a class="link-card" href="https:&#x2F;&#x2F;qiita.com&#x2F;zacky3rd&#x2F;items&#x2F;a66fc26666fbef0c16d0" target="_blank" rel="noopener"><span class="link-card-body"><span class="link-card-title">子どもが「自分で」宿題を終わらせられるように、計算練習アプリを作った</span><span class="link-card-host">qiita.com</span></span></a>
+
+<h3 id="小さいアプリでも、細かいルールはたくさんある"><a href="#小さいアプリでも、細かいルールはたくさんある" class="headerlink" title="小さいアプリでも、細かいルールはたくさんある"></a>小さいアプリでも、細かいルールはたくさんある</h3><p>1 けたの計算だけのアプリなので、コードは全部で 700 行ほどです。<br>それでも、作っていくと次のような細かいルールがどんどん出てきます。</p>
+<ul>
+<li>「たしざん１」は答えが 9 以下になる問題だけ。0 は出さない</li>
+<li>1 回 10 問。同じ問題は 1 回の中で出さない</li>
+<li>ただし、出せる問題が 10 通りより少ない種類は、その全部を出す</li>
+<li>新しい版が届いても、問題を解いている途中では切り替えない</li>
+</ul>
+<p>こうしたルールは、AI に「こう作って」と頼んだときのチャットの中にしか残らないと、あとから「なんでこうなってるんだっけ？」となります。<br>そこで使ったのが OpenSpec です。</p>
+<h2 id="OpenSpec-とは"><a href="#OpenSpec-とは" class="headerlink" title="OpenSpec とは"></a>OpenSpec とは</h2><p><a target="_blank" rel="noopener" href="https://github.com/Fission-AI/OpenSpec">OpenSpec</a> は、AI コーディングアシスタントと一緒に使う <strong>仕様駆動開発（spec-driven development）</strong> のためのツールです。<br>Claude Code、Cursor、GitHub Copilot、Codex など、いろいろなツールで使えます。わたしは Claude Code で使いました。</p>
+<p>仕様はすべて Markdown で、リポジトリの <code>openspec/</code> フォルダに置きます。さんすうアプリでは、こうなっています。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">openspec/</span><br><span class="line">├── config.yaml</span><br><span class="line">├── specs/                        ← 今のアプリの正式な仕様</span><br><span class="line">│   ├── problem-sets/spec.md      ← 問題の種類と出題のしかた</span><br><span class="line">│   ├── practice-session/spec.md  ← メニュー・出題・結果の画面</span><br><span class="line">│   └── app-updates/spec.md       ← 新しい版への切り替え</span><br><span class="line">└── changes/</span><br><span class="line">    └── archive/                  ← 終わった変更の記録</span><br><span class="line">        ├── 2026-11-17-rename-addition-menus/</span><br><span class="line">        ├── 2026-11-17-add-subtract-from-ten/</span><br><span class="line">        └── 2026-11-18-auto-apply-updates/</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>specs/</code> には、<strong>今のアプリがどう動くべきか</strong> が書いてあります</li>
+<li><code>changes/</code> には、<strong>変更ごとの提案</strong> を作ります。終わった変更は <code>archive/</code> に日付付きで移ります</li>
+</ul>
+<h2 id="使い方：提案-→-実装-→-アーカイブ"><a href="#使い方：提案-→-実装-→-アーカイブ" class="headerlink" title="使い方：提案 → 実装 → アーカイブ"></a>使い方：提案 → 実装 → アーカイブ</h2><p>OpenSpec では、1 つの変更を次の 3 つのステップで進めます。どれも AI アシスタントのチャット欄で入力するコマンドです。</p>
+<table>
+<thead>
+<tr>
+<th>コマンド</th>
+<th>やること</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/opsx:propose</code></td>
+<td>変更の提案を作る。この時点ではコードは書かない</td>
+</tr>
+<tr>
+<td><code>/opsx:apply</code></td>
+<td>提案のタスクにそって実装する</td>
+</tr>
+<tr>
+<td><code>/opsx:archive</code></td>
+<td>終わった変更を、正式な仕様（<code>specs/</code>）に反映して片づける</td>
+</tr>
+</tbody></table>
+<p>何を作るか決まっていないときは、<code>/opsx:explore</code> で AI と相談しながら考えることもできます。</p>
+<p>ここからは、さんすうアプリに <strong>「ひきざん２」（10 − 1 けた）</strong> を追加したときを例に、実際の流れを見ていきます。</p>
+<h3 id="1-提案を作る（-opsx-propose）"><a href="#1-提案を作る（-opsx-propose）" class="headerlink" title="1. 提案を作る（&#x2F;opsx:propose）"></a>1. 提案を作る（&#x2F;opsx:propose）</h3><p>「10 から 1 けたを引く問題を足したい」と頼むと、<code>openspec/changes/add-subtract-from-ten/</code> に 4 つのファイルができます。</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>中身</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>proposal.md</code></td>
+<td>なぜ変えるのか、何を変えるのか</td>
+</tr>
+<tr>
+<td><code>specs/…/spec.md</code></td>
+<td>仕様のどこが変わるのか（差分）</td>
+</tr>
+<tr>
+<td><code>design.md</code></td>
+<td>どう作るか</td>
+</tr>
+<tr>
+<td><code>tasks.md</code></td>
+<td>実装の手順（チェックリスト）</td>
+</tr>
+</tbody></table>
+<p><code>proposal.md</code> の最初には、<strong>なぜ変えるのか</strong> が書かれます。</p>
+<figure class="highlight md"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">## Why</span></span><br><span class="line"></span><br><span class="line">1 年生の引き算では、「10 から いくつ ひく」（10 − 1 けた）が、くり下がりのある引き算の土台になる。</span><br><span class="line">今の「ひきざん」は 1 けたどうしだけなので、10 から引く練習ができる種類を足したい。</span><br></pre></td></tr></table></figure>
+
+<p>続く「What Changes」には、何を変えるかが並びます。</p>
+<figure class="highlight md"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="bullet">-</span> 新しい種類「ひきざん２」を追加する。問題は <span class="code">`10 − 1けた`</span>（10 − 1 〜 10 − 9）の 9 通り</span><br><span class="line"><span class="bullet">-</span> 「ひきざん２」は 1 回 9 問（9 通りを全部、順番をランダムにして出す）。同じ問題は出さない</span><br><span class="line"><span class="bullet">-</span> 今の「ひきざん」の名前を「ひきざん１」に変える（問題の範囲は変えない）</span><br><span class="line"><span class="bullet">-</span> 既存の URL（<span class="code">`/play/add`</span>・<span class="code">`/play/sub`</span>・<span class="code">`/play/carry`</span>）は変えない</span><br></pre></td></tr></table></figure>
+
+<p>「ひきざんの名前を変える」「URL は変えない」のように、<strong>ついでに決めておくべきこと</strong> も提案の段階で出てくるので、実装を始めてから迷わずに済みます。</p>
+<h3 id="2-仕様の差分を確認する"><a href="#2-仕様の差分を確認する" class="headerlink" title="2. 仕様の差分を確認する"></a>2. 仕様の差分を確認する</h3><p><code>specs/</code> の下には、仕様の <strong>差分</strong> が書かれます。追加する仕様は <code>ADDED</code>、変わる仕様は <code>MODIFIED</code> の見出しの下に入ります。</p>
+<figure class="highlight md"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">## ADDED Requirements</span></span><br><span class="line"></span><br><span class="line"><span class="section">### Requirement: 10 から 1 けたを引く引き算</span></span><br><span class="line"></span><br><span class="line">「ひきざん２」では、10 から 1〜9 の数を引く問題だけを出題しなければならない（SHALL）。</span><br><span class="line"></span><br><span class="line"><span class="section">#### Scenario: 1 回分は 9 問</span></span><br><span class="line"></span><br><span class="line"><span class="bullet">-</span> <span class="strong">**WHEN**</span> 「ひきざん２」で 1 回分の問題を作る</span><br><span class="line"><span class="bullet">-</span> <span class="strong">**THEN**</span> 問題はちょうど 9 問で、<span class="code">`10 − 1`</span> 〜 <span class="code">`10 − 9`</span> がすべて 1 回ずつ出る</span><br><span class="line"><span class="bullet">-</span> <span class="strong">**AND**</span> 出る順番は毎回ランダムに変わる</span><br></pre></td></tr></table></figure>
+
+<p>仕様は「Requirement（何をしなければならないか）」と「Scenario（WHEN〜THEN〜 の具体例）」の組み合わせで書きます。<br>Scenario がそのままテストの観点になるので、「1 回 9 問で重複なし」のテストを書き忘れる、ということが起きにくくなります。</p>
+<p>この差分を読んで、「9 問でいいか」「名前は『ひきざん２』でいいか」を確かめてから、実装に進みます。</p>
+<h3 id="3-実装する（-opsx-apply）"><a href="#3-実装する（-opsx-apply）" class="headerlink" title="3. 実装する（&#x2F;opsx:apply）"></a>3. 実装する（&#x2F;opsx:apply）</h3><p><code>/opsx:apply</code> で、AI が <code>tasks.md</code> のチェックリストを上から順に実装していきます。終わったタスクには印が付きます。</p>
+<figure class="highlight md"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">## 3. 文言と確認</span></span><br><span class="line"></span><br><span class="line"><span class="bullet">-</span> [x] 3.2 <span class="code">`npx ng build --base-href /sansu-app/`</span> が成功し、375px 幅のメニュー（4 つのボタン）と、</span><br><span class="line">  ひきざん２ の出題画面・結果画面のスクリーンショットで表示がくずれていないこと</span><br><span class="line"><span class="bullet">  -</span> 確認時、375px 幅で <span class="code">`10 − 2 = ?`</span> が右にはみ出したため、式の文字の大きさを</span><br><span class="line"><span class="code">    `clamp(3rem, 15vw, 5.5rem)` → `clamp(2.6rem, 13vw, 5.5rem)` に下げた</span></span><br></pre></td></tr></table></figure>
+
+<p>タスクには「テストが通ること」「スマホの幅で表示がくずれていないこと」のような <strong>確認のしかた</strong> まで書かれています。<br>この例では、確認のときに式が画面からはみ出しているのが見つかり、直した内容もタスクの下に残っています。</p>
+<h3 id="4-アーカイブする（-opsx-archive）"><a href="#4-アーカイブする（-opsx-archive）" class="headerlink" title="4. アーカイブする（&#x2F;opsx:archive）"></a>4. アーカイブする（&#x2F;opsx:archive）</h3><p>実装が終わったら <code>/opsx:archive</code> です。<br>差分が <code>specs/</code> の正式な仕様に取り込まれ、提案のフォルダは <code>changes/archive/2026-11-17-add-subtract-from-ten/</code> に移ります。</p>
+<p>これで <code>specs/</code> を見れば <strong>今のアプリの仕様</strong> が、<code>archive/</code> を見れば <strong>いつ・なぜ変えたのか</strong> が分かる状態になります。</p>
+<h2 id="使ってみてよかったこと"><a href="#使ってみてよかったこと" class="headerlink" title="使ってみてよかったこと"></a>使ってみてよかったこと</h2><h3 id="「なぜ」が残る"><a href="#「なぜ」が残る" class="headerlink" title="「なぜ」が残る"></a>「なぜ」が残る</h3><p>コードや git のコミットメッセージには「何を変えたか」は残りますが、「なぜそうしたか」は残りにくいものです。<br>OpenSpec では proposal の最初に必ず「Why」を書くので、たとえば「ひきざん２ が 9 問なのはなぜか」があとから分かります。</p>
+<h3 id="AI-との認識違いに、コードを書く前に気づける"><a href="#AI-との認識違いに、コードを書く前に気づける" class="headerlink" title="AI との認識違いに、コードを書く前に気づける"></a>AI との認識違いに、コードを書く前に気づける</h3><p>いきなり「作って」と頼むと、できあがったコードを読んではじめて「そういう意味じゃなかった」と気づくことがあります。<br>OpenSpec では、まず提案と仕様の差分を読んで確かめるので、<strong>ずれていたら Markdown を直すだけ</strong> で済みます。</p>
+<h3 id="小さな変更でも、手順がそろう"><a href="#小さな変更でも、手順がそろう" class="headerlink" title="小さな変更でも、手順がそろう"></a>小さな変更でも、手順がそろう</h3><p>「メニューの名前を変えるだけ」のような小さな変更でも、同じ流れで進めました（<code>rename-addition-menus</code>）。<br>名前を変えると、テストや README、ページの説明文にも影響します。tasks.md にそれが洗い出されるので、直し忘れが減りました。</p>
+<h2 id="日本語で書いてもらう設定"><a href="#日本語で書いてもらう設定" class="headerlink" title="日本語で書いてもらう設定"></a>日本語で書いてもらう設定</h2><p>OpenSpec が作るファイルは、そのままだと英語で書かれます。<br><code>openspec/config.yaml</code> の <code>context</code> に次のように書いておくと、日本語で書いてくれます。</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">schema:</span> <span class="string">spec-driven</span></span><br><span class="line"></span><br><span class="line"><span class="attr">context:</span> <span class="string">|</span></span><br><span class="line"><span class="string">  Language: ja</span></span><br><span class="line"><span class="string">  All artifacts must be written in ja.</span></span><br><span class="line"><span class="string">  Keep OpenSpec structural headings and SHALL/MUST keywords in English.</span></span><br></pre></td></tr></table></figure>
+
+<p>最後の行で、「## Why」「### Requirement:」のような見出しと SHALL &#x2F; MUST だけは英語のまま残すようにしています。<br>OpenSpec はこれらの見出しを手がかりに差分を取り込むので、ここまで日本語にすると、うまく動かなくなるためです。</p>
+<h2 id="導入のしかた"><a href="#導入のしかた" class="headerlink" title="導入のしかた"></a>導入のしかた</h2><p>Node.js が入っていれば、npm で入れられます。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm install -g @fission-ai/openspec@latest</span><br></pre></td></tr></table></figure>
+
+<p>使いたいプロジェクトのフォルダで初期化します。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> your-project</span><br><span class="line">openspec init</span><br></pre></td></tr></table></figure>
+
+<p><code>openspec init</code> で使っている AI ツールを選ぶと、そのツール用のコマンド（Claude Code なら <code>.claude/commands/opsx/</code> など）が用意されます。<br>あとは AI アシスタントのチャットで <code>/opsx:propose 作りたいもの</code> と入力すれば始められます。</p>
+<h2 id="おわりに"><a href="#おわりに" class="headerlink" title="おわりに"></a>おわりに</h2><p>さんすうアプリでは、最初の版を作ったときに仕様を <code>specs/</code> に書き起こし、そのあとの 3 つの変更を OpenSpec の流れで進めました。</p>
+<ul>
+<li>メニューの名前を「たしざん１」「たしざん２」に変える</li>
+<li>「ひきざん２」（10 − 1 けた）を追加する</li>
+<li>新しい版が届いたら、メニュー画面で自動で切り替える</li>
+</ul>
+<p>小さなアプリでも、「1 回 10 問。ただし 10 通りより少ない種類はその全部」のようなルールは意外と多く、それが仕様として残っているのは安心感があります。<br>AI にコードを書いてもらうことが増えてきたら、<strong>作る前に仕様を書いて残す</strong> OpenSpec を試してみてはいかがでしょうか。</p>
+<p>次は、子どもが 2 年生になったときのために、九九のメニューを OpenSpec で追加する予定です。</p>
+<div class="app-link"><a href="https://asobitagari.xyz/sansu-app/" target="_blank" rel="noopener">さんすう れんしゅう をひらく</a></div>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://asobitagari.xyz/openspec-sansu-app/" data-id="cuidjXJ3b_j76s3YC38Em1Va_" class="article-share-link">共有</a>
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/AI/" rel="tag">AI</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Claude-Code/" rel="tag">Claude Code</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/OpenSpec/" rel="tag">OpenSpec</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E3%82%A2%E3%83%97%E3%83%AA/" rel="tag">アプリ</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%87%AA%E4%BD%9C/" rel="tag">自作</a></li></ul>
+
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+  
+    <a href="/after-gijutsushoten-21/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">前の記事</strong>
+      <div class="article-nav-title">技術書典21にオフライン参加した話</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">タグ</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/AI/" rel="tag">AI</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Claude-Code/" rel="tag">Claude Code</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/JMeter/" rel="tag">JMeter</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/NHK%E3%83%A9%E3%82%B8%E3%82%AA/" rel="tag">NHKラジオ</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/OpenSpec/" rel="tag">OpenSpec</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/SPTR/" rel="tag">SPTR</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/ThinkFun/" rel="tag">ThinkFun</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Vegeta/" rel="tag">Vegeta</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Weblio/" rel="tag">Weblio</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/container/" rel="tag">container</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/development/" rel="tag">development</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/docker/" rel="tag">docker</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/kimini/" rel="tag">kimini</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/load-test/" rel="tag">load test</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/sptr/" rel="tag">sptr</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E3%82%A2%E3%83%8A%E3%83%AD%E3%82%B0%E3%82%B2%E3%83%BC%E3%83%A0/" rel="tag">アナログゲーム</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E3%82%A2%E3%83%97%E3%83%AA/" rel="tag">アプリ</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%83%88%E3%83%AC%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0/" rel="tag">オンライントレーニング</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%83%AC%E3%83%83%E3%82%B9%E3%83%B3/" rel="tag">オンラインレッスン</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E8%8B%B1%E4%BC%9A%E8%A9%B1/" rel="tag">オンライン英会話</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E3%82%B9%E3%83%91%E3%83%88%E3%83%AC/" rel="tag">スパトレ</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E3%83%81%E3%83%A7%E3%82%B3%E3%83%AC%E3%83%BC%E3%83%88%E3%83%BB%E3%83%95%E3%82%A3%E3%83%83%E3%82%AF%E3%82%B9/" rel="tag">チョコレート・フィックス</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E3%83%91%E3%82%BA%E3%83%AB/" rel="tag">パズル</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%B0%8F%E5%AD%A6%E7%94%9F/" rel="tag">小学生</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%8A%80%E8%A1%93%E6%9B%B8%E5%85%B8/" rel="tag">技術書典</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%8A%80%E8%A1%93%E6%9B%B8%E5%85%B810/" rel="tag">技術書典10</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%8A%80%E8%A1%93%E6%9B%B8%E5%85%B821/" rel="tag">技術書典21</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%8A%80%E8%A1%93%E6%9B%B8%E5%85%B89/" rel="tag">技術書典9</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E7%9F%A5%E8%82%B2/" rel="tag">知育</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E7%9F%A5%E8%82%B2%E7%8E%A9%E5%85%B7/" rel="tag">知育玩具</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E7%AE%97%E6%95%B0/" rel="tag">算数</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%87%AA%E4%BD%9C/" rel="tag">自作</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%8B%B1%E4%BC%9A%E8%A9%B1/" rel="tag">英会話</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%8B%B1%E8%AA%9E%E3%81%AE%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E3%81%AE%E8%8B%B1%E8%AA%9E%E5%AD%A6%E7%BF%92%E8%A8%98/" rel="tag">英語のできないエンジニアの英語学習記</a></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%8B%B1%E8%AA%9E%E5%AD%A6%E7%BF%92%E8%A8%98/" rel="tag">英語学習記</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">タグクラウド</h3>
+    <div class="widget tagcloud">
+      <a href="/tags/AI/" style="font-size: 10px;">AI</a> <a href="/tags/Claude-Code/" style="font-size: 10px;">Claude Code</a> <a href="/tags/JMeter/" style="font-size: 10px;">JMeter</a> <a href="/tags/NHK%E3%83%A9%E3%82%B8%E3%82%AA/" style="font-size: 10px;">NHKラジオ</a> <a href="/tags/OpenSpec/" style="font-size: 10px;">OpenSpec</a> <a href="/tags/SPTR/" style="font-size: 14px;">SPTR</a> <a href="/tags/ThinkFun/" style="font-size: 10px;">ThinkFun</a> <a href="/tags/Vegeta/" style="font-size: 10px;">Vegeta</a> <a href="/tags/Weblio/" style="font-size: 10px;">Weblio</a> <a href="/tags/container/" style="font-size: 12px;">container</a> <a href="/tags/development/" style="font-size: 14px;">development</a> <a href="/tags/docker/" style="font-size: 12px;">docker</a> <a href="/tags/kimini/" style="font-size: 10px;">kimini</a> <a href="/tags/load-test/" style="font-size: 10px;">load test</a> <a href="/tags/sptr/" style="font-size: 14px;">sptr</a> <a href="/tags/%E3%82%A2%E3%83%8A%E3%83%AD%E3%82%B0%E3%82%B2%E3%83%BC%E3%83%A0/" style="font-size: 10px;">アナログゲーム</a> <a href="/tags/%E3%82%A2%E3%83%97%E3%83%AA/" style="font-size: 14px;">アプリ</a> <a href="/tags/%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%83%88%E3%83%AC%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0/" style="font-size: 16px;">オンライントレーニング</a> <a href="/tags/%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E3%83%AC%E3%83%83%E3%82%B9%E3%83%B3/" style="font-size: 10px;">オンラインレッスン</a> <a href="/tags/%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E8%8B%B1%E4%BC%9A%E8%A9%B1/" style="font-size: 18px;">オンライン英会話</a> <a href="/tags/%E3%82%B9%E3%83%91%E3%83%88%E3%83%AC/" style="font-size: 14px;">スパトレ</a> <a href="/tags/%E3%83%81%E3%83%A7%E3%82%B3%E3%83%AC%E3%83%BC%E3%83%88%E3%83%BB%E3%83%95%E3%82%A3%E3%83%83%E3%82%AF%E3%82%B9/" style="font-size: 10px;">チョコレート・フィックス</a> <a href="/tags/%E3%83%91%E3%82%BA%E3%83%AB/" style="font-size: 10px;">パズル</a> <a href="/tags/%E5%B0%8F%E5%AD%A6%E7%94%9F/" style="font-size: 12px;">小学生</a> <a href="/tags/%E6%8A%80%E8%A1%93%E6%9B%B8%E5%85%B8/" style="font-size: 12px;">技術書典</a> <a href="/tags/%E6%8A%80%E8%A1%93%E6%9B%B8%E5%85%B810/" style="font-size: 10px;">技術書典10</a> <a href="/tags/%E6%8A%80%E8%A1%93%E6%9B%B8%E5%85%B821/" style="font-size: 10px;">技術書典21</a> <a href="/tags/%E6%8A%80%E8%A1%93%E6%9B%B8%E5%85%B89/" style="font-size: 10px;">技術書典9</a> <a href="/tags/%E7%9F%A5%E8%82%B2/" style="font-size: 12px;">知育</a> <a href="/tags/%E7%9F%A5%E8%82%B2%E7%8E%A9%E5%85%B7/" style="font-size: 10px;">知育玩具</a> <a href="/tags/%E7%AE%97%E6%95%B0/" style="font-size: 12px;">算数</a> <a href="/tags/%E8%87%AA%E4%BD%9C/" style="font-size: 14px;">自作</a> <a href="/tags/%E8%8B%B1%E4%BC%9A%E8%A9%B1/" style="font-size: 20px;">英会話</a> <a href="/tags/%E8%8B%B1%E8%AA%9E%E3%81%AE%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%8B%E3%82%A2%E3%81%AE%E8%8B%B1%E8%AA%9E%E5%AD%A6%E7%BF%92%E8%A8%98/" style="font-size: 20px;">英語のできないエンジニアの英語学習記</a> <a href="/tags/%E8%8B%B1%E8%AA%9E%E5%AD%A6%E7%BF%92%E8%A8%98/" style="font-size: 20px;">英語学習記</a>
+    </div>
+  </div>
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">アーカイブ</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">12月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/11/">11月 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/03/">3月 2021</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/02/">2月 2021</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/01/">1月 2021</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/12/">12月 2020</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/11/">11月 2019</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">最近の投稿</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/openspec-sansu-app/">仕様を書いてから AI に作ってもらう「OpenSpec」を、さんすうアプリで使ってみた</a>
+          </li>
+        
+          <li>
+            <a href="/after-gijutsushoten-21/">技術書典21にオフライン参加した話</a>
+          </li>
+        
+          <li>
+            <a href="/sansu-renshu-app-hikizan2/">「さんすう れんしゅう」に「ひきざん２（10 − 1けた）」を追加しました</a>
+          </li>
+        
+          <li>
+            <a href="/sansu-renshu-app/">小学1年生の算数の宿題用に「さんすう れんしゅう」アプリを作りました</a>
+          </li>
+        
+          <li>
+            <a href="/chocolate-fix/">親子でハマった論理パズル「チョコレート・フィックス」が面白すぎる</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+  <div class="widget-wrap widget-ad">
+    <!-- MAF Rakuten Widget FROM HERE -->
+    <script type="text/javascript">MafRakutenWidgetParam=function() { return{ size:'300x250',design:'slide',recommend:'on',auto_mode:'on',a_id:'2408397', border:'off'};};</script><script type="text/javascript" src="//image.moshimo.com/static/publish/af/rakuten/widget.js"></script>
+    <!-- MAF Rakuten Widget TO HERE -->
+  </div>
+  <div class="widget-wrap widget-ad">
+    <div id="im-bd249578155142d09e95c73772b14322">
+      <script async src="https://imp-adedge.i-mobile.co.jp/script/v1/spot.js"></script>
+      <script>(window.adsbyimobile=window.adsbyimobile||[]).push({pid:21487,mid:530652,asid:1735260,type:"banner",display:"inline",elementid:"im-bd249578155142d09e95c73772b14322"})</script>
+    </div>
+  </div>
+  <div class="widget-wrap widget-ad">
+    <!-- admax -->
+    <script src="https://adm.shinobi.jp/s/b6376bdbfa86108abed40651183e1f0f"></script>
+    <!-- admax -->
+  </div>
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      &copy; 2026 ざきさん<br>
+      Powered by <a href="http://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+    <a href="https://asobitagari.xyz/sansu-app/" class="mobile-nav-link">さんすうアプリ</a>
+  
+</nav>
+    
+
+<script src="//ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js"></script>
+
+
+  
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
+
+  
+<script src="/fancybox/jquery.fancybox.pack.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+<script src="/js/house-ad.js?v=1797767008395"></script>
+
+
+
+  </div>
+</body>
+</html>
