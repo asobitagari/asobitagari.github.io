@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <!-- { } -->
+  <g stroke="#7fd6b8" stroke-opacity=".45" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M110 20 C70 20 62 40 62 80 L62 160 C62 190 50 205 20 215 C50 225 62 240 62 270 L62 350 C62 390 70 410 110 410"/>
+    <path d="M410 20 C450 20 458 40 458 80 L458 160 C458 190 470 205 500 215 C470 225 458 240 458 270 L458 300"/>
+    <path d="M590 335 C608 335 612 345 612 362 L612 385 C612 398 618 404 628 408 C618 412 612 418 612 431"/>
+  </g>
+  <!-- browser window -->
+  <rect x="140" y="105" width="236" height="172" rx="16" fill="#ff1f7f"/>
+  <circle cx="164" cy="125" r="7" fill="#fff"/><circle cx="186" cy="125" r="7" fill="#fff"/><circle cx="208" cy="125" r="7" fill="#fff"/>
+  <rect x="154" y="143" width="208" height="120" rx="8" fill="#fff"/>
+  <rect x="168" y="157" width="70" height="40" rx="4" fill="#7ef2c0"/>
+  <rect x="250" y="157" width="96" height="26" rx="4" fill="#7ef2c0"/>
+  <rect x="250" y="190" width="96" height="8" rx="4" fill="#7ef2c0"/>
+  <rect x="168" y="214" width="178" height="8" rx="4" fill="#7ef2c0"/>
+  <rect x="168" y="236" width="178" height="8" rx="4" fill="#7ef2c0"/>
+  <!-- game pad -->
+  <g transform="translate(180 300)">
+    <rect x="12" y="0" width="28" height="18" rx="5" fill="#7ef2c0"/>
+    <rect x="100" y="0" width="28" height="18" rx="5" fill="#7ef2c0"/>
+    <path d="M28 12 H112 C140 12 152 40 156 80 C160 120 140 132 122 112 L108 96 H32 L18 112 C0 132 -20 120 -16 80 C-12 40 0 12 28 12 Z" fill="#ff1f7f"/>
+    <circle cx="30" cy="58" r="20" fill="#fff"/>
+    <path d="M30 46 V70 M18 58 H42" stroke="#7ef2c0" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="104" cy="48" r="8" fill="#fff"/><circle cx="122" cy="62" r="8" fill="#fff"/><circle cx="104" cy="74" r="8" fill="#fff"/>
+    <path d="M58 44 H82" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <!-- < > -->
+  <path d="M520 150 L500 170 L520 190 M548 150 L568 170 L548 190" stroke="#7ef2c0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- rocket -->
+  <g transform="translate(470 210) rotate(40)">
+    <path d="M60 0 C95 30 100 90 88 150 H32 C20 90 25 30 60 0 Z" fill="#fff"/>
+    <circle cx="60" cy="68" r="17" fill="#7ef2c0"/>
+    <path d="M32 110 L6 150 L34 150 Z M88 110 L114 150 L86 150 Z" fill="#7ef2c0"/>
+    <path d="M40 152 L60 205 L80 152 Z" fill="#ff1f7f"/>
+    <path d="M50 152 L60 180 L70 152 Z" fill="#fff"/>
+  </g>
+  <!-- sparkles -->
+  <g fill="#fff">
+    <circle cx="500" cy="78" r="7"/><circle cx="496" cy="265" r="7"/><circle cx="618" cy="292" r="6"/>
+    <path d="M574 218 v22 M563 229 h22" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <circle cx="612" cy="244" r="10" stroke="#ff1f7f" stroke-width="6"/>
+  <path d="M470 282 h16" stroke="#ff1f7f" stroke-width="6" stroke-linecap="round"/>
+  <path d="M606 214 h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+</svg>

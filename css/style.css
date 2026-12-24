@@ -348,17 +348,45 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: url("images/banner.jpg") center #000;
-  background-size: cover;
+  background: url("images/header-icons.svg") right 6% center/auto 82% no-repeat, -webkit-radial-gradient(rgba(126,242,192,0.1) 1.5px, transparent 1.6px) 0 0/18px 18px, -webkit-linear-gradient(350deg, #0a3a31 0%, #0b5546 55%, #0b6e5b 100%);
+  background: url("images/header-icons.svg") right 6% center/auto 82% no-repeat, -moz-radial-gradient(rgba(126,242,192,0.1) 1.5px, transparent 1.6px) 0 0/18px 18px, -moz-linear-gradient(350deg, #0a3a31 0%, #0b5546 55%, #0b6e5b 100%);
+  background: url("images/header-icons.svg") right 6% center/auto 82% no-repeat, -ms-radial-gradient(rgba(126,242,192,0.1) 1.5px, transparent 1.6px) 0 0/18px 18px, -ms-linear-gradient(350deg, #0a3a31 0%, #0b5546 55%, #0b6e5b 100%);
+  background: url("images/header-icons.svg") right 6% center/auto 82% no-repeat, radial-gradient(rgba(126,242,192,0.1) 1.5px, transparent 1.6px) 0 0/18px 18px, linear-gradient(100deg, #0a3a31 0%, #0b5546 55%, #0b6e5b 100%);
   z-index: -1;
 }
+@media screen and (max-width: 1000px) {
+  #banner {
+    background-size: auto 58%, 18px 18px, auto;
+    background-position: right 3% center, 0 0, 0 0;
+  }
+}
+@media screen and (max-width: 479px) {
+  #banner {
+    background: -webkit-radial-gradient(rgba(126,242,192,0.1) 1.5px, transparent 1.6px) 0 0/18px 18px, -webkit-linear-gradient(350deg, #0a3a31 0%, #0b5546 55%, #0b6e5b 100%);
+    background: -moz-radial-gradient(rgba(126,242,192,0.1) 1.5px, transparent 1.6px) 0 0/18px 18px, -moz-linear-gradient(350deg, #0a3a31 0%, #0b5546 55%, #0b6e5b 100%);
+    background: -ms-radial-gradient(rgba(126,242,192,0.1) 1.5px, transparent 1.6px) 0 0/18px 18px, -ms-linear-gradient(350deg, #0a3a31 0%, #0b5546 55%, #0b6e5b 100%);
+    background: radial-gradient(rgba(126,242,192,0.1) 1.5px, transparent 1.6px) 0 0/18px 18px, linear-gradient(100deg, #0a3a31 0%, #0b5546 55%, #0b6e5b 100%);
+  }
+}
 #header-title {
-  text-align: center;
-  height: 40px;
+  text-align: left;
+  height: 52px;
   position: absolute;
   top: 50%;
   left: 0;
-  margin-top: -20px;
+  margin-top: -36px;
+  padding-left: 6%;
+}
+@media screen and (max-width: 1000px) {
+  #header-title {
+    padding-left: 4%;
+  }
+}
+@media screen and (max-width: 479px) {
+  #header-title {
+    text-align: center;
+    padding-left: 0;
+  }
 }
 #logo,
 #subtitle {
@@ -368,17 +396,39 @@ body {
   text-shadow: 0 1px 4px rgba(0,0,0,0.3);
 }
 #logo {
-  font-size: 40px;
-  line-height: 40px;
+  font-size: 52px;
+  line-height: 52px;
   letter-spacing: 2px;
+  font-weight: 800;
+  font-family: "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  text-shadow: 3px 3px 0 rgba(0,0,0,0.55);
+  padding-bottom: 6px;
+  background: -webkit-linear-gradient(#ff1f7f, #ff1f7f) left bottom/100% 6px no-repeat;
+  background: -moz-linear-gradient(#ff1f7f, #ff1f7f) left bottom/100% 6px no-repeat;
+  background: -ms-linear-gradient(#ff1f7f, #ff1f7f) left bottom/100% 6px no-repeat;
+  background: linear-gradient(#ff1f7f, #ff1f7f) left bottom/100% 6px no-repeat;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+@media screen and (max-width: 1000px) {
+  #logo {
+    font-size: 40px;
+  }
+}
+@media screen and (max-width: 479px) {
+  #logo {
+    font-size: 32px;
+  }
 }
 #subtitle {
-  font-size: 16px;
-  line-height: 16px;
+  font-size: 18px;
+  line-height: 18px;
   letter-spacing: 1px;
+  color: #7ef2c0;
+  font-weight: 700;
 }
 #subtitle-wrap {
-  margin-top: 16px;
+  margin-top: 26px;
 }
 #main-nav {
   float: left;
@@ -1680,4 +1730,257 @@ pre .javascript .function {
 .tagcloud a {
   margin-right: 5px;
   display: inline-block;
+}
+body {
+  font-family: "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  color: #1f2a37;
+}
+body,
+#wrap {
+  background: -webkit-linear-gradient(#e3e9f3 1px, transparent 1px) 0 0/30px 30px, -webkit-linear-gradient(0deg, #e3e9f3 1px, transparent 1px) 0 0/30px 30px, #f6f8fc;
+  background: -moz-linear-gradient(#e3e9f3 1px, transparent 1px) 0 0/30px 30px, -moz-linear-gradient(0deg, #e3e9f3 1px, transparent 1px) 0 0/30px 30px, #f6f8fc;
+  background: -ms-linear-gradient(#e3e9f3 1px, transparent 1px) 0 0/30px 30px, -ms-linear-gradient(0deg, #e3e9f3 1px, transparent 1px) 0 0/30px 30px, #f6f8fc;
+  background: linear-gradient(#e3e9f3 1px, transparent 1px) 0 0/30px 30px, linear-gradient(90deg, #e3e9f3 1px, transparent 1px) 0 0/30px 30px, #f6f8fc;
+}
+#header {
+  border-bottom: none;
+}
+.article-inner {
+  background: #fff;
+  border: none;
+  border-radius: 16px;
+  -webkit-box-shadow: 0 10px 28px rgba(31,42,55,0.1);
+  box-shadow: 0 10px 28px rgba(31,42,55,0.1);
+}
+.article-inner:before {
+  content: "";
+  display: block;
+  height: 6px;
+  background: -webkit-linear-gradient(0deg, #e8573f 0 25%, #2f80ed 25% 50%, #8e5bd8 50% 75%, #0f8a7e 75%);
+  background: -moz-linear-gradient(0deg, #e8573f 0 25%, #2f80ed 25% 50%, #8e5bd8 50% 75%, #0f8a7e 75%);
+  background: -ms-linear-gradient(0deg, #e8573f 0 25%, #2f80ed 25% 50%, #8e5bd8 50% 75%, #0f8a7e 75%);
+  background: linear-gradient(90deg, #e8573f 0 25%, #2f80ed 25% 50%, #8e5bd8 50% 75%, #0f8a7e 75%);
+}
+.article-date {
+  display: inline-block;
+  font-family: "Noto Sans Mono CJK JP", "Source Code Pro", Consolas, Menlo, monospace;
+  letter-spacing: 1px;
+  color: #fff;
+  background: #1f2a37;
+  text-shadow: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  margin-left: 0;
+}
+.article-header {
+  padding: 28px 28px 0;
+}
+.article-title {
+  font-weight: 900;
+  color: #1f2a37;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+a.article-title:hover {
+  color: #0b6e5b;
+}
+.article-entry {
+  color: #1f2a37;
+  font-size: 15px;
+  padding: 0 28px;
+}
+.article-entry p,
+.article-entry li {
+  line-height: 1.9;
+}
+.article-entry a {
+  color: #0b6e5b;
+  font-weight: 700;
+}
+.article-entry a:hover {
+  color: #e0186f;
+}
+.article-entry strong {
+  font-weight: 800;
+}
+.article-entry h2 {
+  font-weight: 900;
+  margin-top: 2.2em;
+  padding: 6px 0 6px 14px;
+  border-left: 6px solid #0b6e5b;
+  background: -webkit-linear-gradient(0deg, rgba(126,242,192,0.22), transparent 70%);
+  background: -moz-linear-gradient(0deg, rgba(126,242,192,0.22), transparent 70%);
+  background: -ms-linear-gradient(0deg, rgba(126,242,192,0.22), transparent 70%);
+  background: linear-gradient(90deg, rgba(126,242,192,0.22), transparent 70%);
+  border-radius: 0 8px 8px 0;
+}
+.article-entry h3 {
+  font-weight: 800;
+  margin-top: 1.8em;
+  line-height: 1.6;
+  text-decoration: underline;
+  text-decoration-color: #ffe08a;
+  text-decoration-thickness: 0.45em;
+  text-underline-offset: -0.2em;
+  text-decoration-skip-ink: none;
+}
+.article-entry h4 {
+  font-weight: 800;
+  color: #e0186f;
+}
+.article-entry blockquote {
+  font-family: "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  border-left: 4px solid #e0186f;
+  background: #fff4f8;
+  border-radius: 0 10px 10px 0;
+  margin: 1.6em 0;
+  padding: 2px 18px;
+}
+.article-entry table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid #e3e9f3;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.article-entry th {
+  background: #0a3a31;
+  color: #fff;
+  border-bottom: none;
+  padding: 10px 14px;
+  text-align: left;
+}
+.article-entry td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #e3e9f3;
+}
+.article-entry tr:last-child td {
+  border-bottom: none;
+}
+.article-entry code {
+  font-family: "Noto Sans Mono CJK JP", "Source Code Pro", Consolas, Menlo, monospace;
+  background: #eef1f6;
+  color: #0a3a31;
+  text-shadow: none;
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+.article-entry pre,
+.article-entry .highlight {
+  background: #141922;
+  border: none;
+  border-radius: 12px;
+  margin: 1.6em 0;
+}
+.article-entry pre code,
+.article-entry .highlight code {
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+.article-entry img {
+  border-radius: 10px;
+}
+.article-more-link a {
+  background: #0b6e5b;
+  color: #fff;
+  text-shadow: none;
+  font-weight: 700;
+  padding: 9px 20px;
+}
+.article-more-link a:hover {
+  background: #e0186f;
+  text-shadow: none;
+}
+.article-footer {
+  border-top: 1px dashed #e3e9f3;
+  margin: 0 28px 24px;
+}
+.article-footer a {
+  color: #0b6e5b;
+}
+.article-footer a:hover {
+  color: #e0186f;
+}
+.article-tag-list-link {
+  display: inline-block;
+  background: #e9f8f2;
+  border-radius: 999px;
+  padding: 0 10px;
+}
+.article-nav-caption {
+  color: #e0186f;
+}
+.article-nav-link-wrap {
+  color: #5f6b7a;
+}
+.article-nav-link-wrap:hover {
+  color: #0b6e5b;
+}
+.widget-title {
+  font-family: "Noto Sans Mono CJK JP", "Source Code Pro", Consolas, Menlo, monospace;
+  color: #1f2a37;
+  text-shadow: none;
+  letter-spacing: 1px;
+  display: inline-block;
+  padding-bottom: 4px;
+  border-bottom: 3px solid #e0186f;
+}
+.widget {
+  background: #fff;
+  border: none;
+  -webkit-box-shadow: 0 8px 22px rgba(31,42,55,0.08);
+  box-shadow: 0 8px 22px rgba(31,42,55,0.08);
+  border-radius: 14px;
+  color: #5f6b7a;
+  text-shadow: none;
+}
+.widget a {
+  color: #0b6e5b;
+}
+.widget a:hover {
+  color: #e0186f;
+}
+.widget-ad {
+  background: transparent;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+}
+.archive-year {
+  color: #1f2a37;
+  font-weight: 900;
+}
+.archive-article-inner {
+  background: #fff;
+  border-radius: 12px;
+  -webkit-box-shadow: 0 6px 16px rgba(31,42,55,0.08);
+  box-shadow: 0 6px 16px rgba(31,42,55,0.08);
+}
+#footer {
+  background: #0a3a31;
+  border-top: 4px solid #e0186f;
+  color: #b9d8cf;
+}
+#footer a {
+  color: #7ef2c0;
+}
+@media screen and (max-width: 479px) {
+  .article-header {
+    padding: 18px 16px 0;
+  }
+  .article-title {
+    font-size: 1.55em;
+  }
+  .article-entry {
+    padding: 0 16px;
+  }
+  .article-entry h2 {
+    font-size: 1.3em;
+  }
+  .article-entry h3 {
+    font-size: 1.15em;
+  }
+  .article-footer {
+    margin: 0 16px 18px;
+  }
 }
