@@ -1881,15 +1881,16 @@ a.article-title:hover {
 .article-entry img {
   border-radius: 10px;
 }
-.article-more-link a {
+.article-entry .article-more-link a {
   background: #0b6e5b;
   color: #fff;
   text-shadow: none;
   font-weight: 700;
   padding: 9px 20px;
 }
-.article-more-link a:hover {
+.article-entry .article-more-link a:hover {
   background: #e0186f;
+  color: #fff;
   text-shadow: none;
 }
 .article-footer {
