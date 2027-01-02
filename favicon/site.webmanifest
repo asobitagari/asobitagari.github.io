@@ -1,19 +1,19 @@
 {
-    "name": "",
-    "short_name": "",
+    "name": "遊びたがりブログ",
+    "short_name": "遊びたがり",
     "icons": [
         {
-            "src": "/android-chrome-192x192.png",
+            "src": "/favicon/android-chrome-192x192.png",
             "sizes": "192x192",
             "type": "image/png"
         },
         {
-            "src": "/android-chrome-256x256.png",
+            "src": "/favicon/android-chrome-256x256.png",
             "sizes": "256x256",
             "type": "image/png"
         }
     ],
-    "theme_color": "#ffffff",
+    "theme_color": "#0b6e5b",
     "background_color": "#ffffff",
     "display": "standalone"
 }
